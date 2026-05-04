@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Generador Pseudoaleatorio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Generador de Números Pseudoaleatorios</h1>
+<p class="presentacion">
+  Hola, soy <b>Raquel Cholima</b> 👋<br>
+  Esta es mi aplicación para el análisis de los métodos congruenciales
+  <b>mixto</b> y <b>multiplicativo</b>, donde podrás generar números pseudoaleatorios
+  y evaluar su periodo.
+</p>
+<div class="controls">
+  <label>Método:</label>
+  <select id="metodo" onchange="actualizarReglas()">
+    <option value="multiplicativo">Multiplicativo</option>
+    <option value="mixto">Mixto</option>
+  </select>
+
+  <label>Sistema:</label>
+  <select id="tipo" onchange="actualizarReglas()">
+    <option value="decimal">Decimal</option>
+    <option value="binario">Binario</option>
+  </select>
+
+  <input type="number" id="a" placeholder="a">
+  <input type="number" id="c" placeholder="c">
+  <input type="number" id="m" placeholder="m">
+  <input type="number" id="x0" placeholder="Semilla X0">
+
+  <button onclick="generar()">Generar</button>
+</div>
+
+<div class="info" id="reglas"></div>
+
+<h3 id="infoPeriodo"></h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>n</th>
+      <th>Xn</th>
+      <th>Xn+1</th>
+      <th># Rectangular</th>
+    </tr>
+  </thead>
+  <tbody id="tabla"></tbody>
+</table>
+
+<script src="script.js"></script>
+</body>
+</html>
